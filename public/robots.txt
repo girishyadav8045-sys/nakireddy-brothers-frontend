@@ -1,0 +1,11 @@
+# robots.txt for madugulahalwa.in
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /checkout
+Disallow: /profile
+Disallow: /complete-profile
+
+# Sitemap
+Sitemap: https://madugulahalwa.in/sitemap.xml

@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-outfit overflow-x-hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 4px;
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.5);
+    border-radius: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.8);
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 175, 55, 0.5) rgba(255, 255, 255, 0.05);
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-root, #print-root * {
+    visibility: visible;
+  }
+  #print-root {
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    width: 210mm;
+    margin: 0;
+    padding: 0;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 0mm;
+  }
+}
+
+
+
+/* products ki sambandam  */
+@keyframes slowZoom {
+
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.12);
+  }
+
+}
+
+.animate-slowZoom {
+
+  animation:
+    slowZoom 18s ease-in-out infinite alternate;
+
+}
+
+.smoke {
+
+  position: absolute;
+
+  width: 550px;
+
+  height: 550px;
+
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.12) 0%,
+    rgba(255,255,255,0.04) 40%,
+    transparent 70%
+  );
+
+  filter: blur(90px);
+
+  animation:
+    smokeFloat 18s ease-in-out infinite alternate;
+
+  opacity: 0.6;
+
+}
+
+.smoke-1 {
+
+  top: -10%;
+  left: -10%;
+
+}
+
+.smoke-2 {
+
+  bottom: -10%;
+  right: -10%;
+
+  animation-duration: 22s;
+
+}
+
+.smoke-3 {
+
+  top: 25%;
+  left: 35%;
+
+  animation-duration: 26s;
+
+}
+
+@keyframes smokeFloat {
+
+  0% {
+
+    transform:
+      translateY(0px)
+      translateX(0px)
+      scale(1);
+
+  }
+
+  50% {
+
+    transform:
+      translateY(-40px)
+      translateX(20px)
+      scale(1.08);
+
+  }
+
+  100% {
+
+    transform:
+      translateY(30px)
+      translateX(-20px)
+      scale(1.12);
+
+  }
+
+}
